@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Kat's Hen Do</title>
+  <meta name="theme-color" content="#FFF8E7">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+<body>
+
+  <!-- Tab Bar -->
+  <nav class="tab-bar">
+    <button class="tab-btn active" data-tab="welcome">
+      <span class="tab-emoji">&#x2728;</span> Welcome
+    </button>
+    <button class="tab-btn" data-tab="itinerary">
+      <span class="tab-emoji">&#x1F4CB;</span> Itinerary
+    </button>
+    <button class="tab-btn" data-tab="hunt">
+      <span class="tab-emoji">&#x1F414;</span> Hunt
+    </button>
+  </nav>
+
+  <!-- ===== WELCOME ===== -->
+  <section id="welcome" class="section">
+    <div class="chicken-container">
+      <img src="Sparkly chicken.png" alt="Sparkly hen" class="chicken-img">
+    </div>
+    <p class="welcome-subtitle">Welcome to</p>
+    <h1 class="welcome-title">Kat's Hen Do!</h1>
+    <div class="welcome-divider-wrap"><div class="divider"></div></div>
+    <p class="welcome-date">12 &ndash; 14 June 2026</p>
+    <p class="welcome-location">Harrogate, North Yorkshire</p>
+    <div class="welcome-divider-wrap"><div class="divider"></div></div>
+    <p class="welcome-tagline">Let's get clucking!</p>
+    <button class="btn btn-gold welcome-cta" onclick="switchTab('itinerary')">
+      View the Weekend &#x2728;
+    </button>
+  </section>
+
+  <!-- ===== ITINERARY ===== -->
+  <section id="itinerary" class="section" style="display:none">
+    <div class="section-inner">
+      <div class="itinerary-header">
+        <h2>The Weekend</h2>
+        <p>A weekend celebrating our beautiful bride!</p>
+      </div>
+
+      <!-- Friday -->
+      <div class="day-card">
+        <h3 class="day-header">Friday 12 June</h3>
+        <p class="day-date">Arrival Day</p>
+        <div class="timeline">
+          <div class="timeline-event">
+            <div class="timeline-dot"></div>
+            <div class="event-content">
+              <span class="event-time">6:00pm</span>
+              <p class="event-name">Arrival Time! <span class="event-emoji">&#x1F942;</span></p>
+              <p class="event-desc">Hens arrive, settle in, and pop the bubbly</p>
+            </div>
+          </div>
+          <div class="timeline-event">
+            <div class="timeline-dot"></div>
+            <div class="event-content">
+              <span class="event-time">7:00pm</span>
+              <p class="event-name">Dinner &agrave; La Kat <span class="event-emoji">&#x1F37D;&#xFE0F;</span></p>
+              <p class="event-desc">A homemade three-course feast featuring all of the bride's favourite dishes</p>
+              <button class="menu-toggle" onclick="this.parentElement.querySelector('.menu-card').classList.toggle('open');this.classList.toggle('open')">
+                View Menu <span class="arrow">&#x25BC;</span>
+              </button>
+              <div class="menu-card">
+                <div class="menu-course">
+                  <span class="menu-course-label">Starter</span>
+                  <h4 class="menu-dish">Wild Garlic Soup</h4>
+                  <p class="menu-desc">Silky seasonal soup made with wild garlic, potato and onion. Served with warm crusty bread and butter.</p>
+                </div>
+                <div class="menu-course">
+                  <span class="menu-course-label">Main</span>
+                  <h4 class="menu-dish">Creamy Chicken &amp; Leek Pie</h4>
+                  <p class="menu-desc">Golden puff pastry lid with a creamy chicken and leek filling. Served with crispy roast potatoes and tenderstem broccoli.</p>
+                </div>
+                <div class="menu-course">
+                  <span class="menu-course-label">Dessert</span>
+                  <h4 class="menu-dish">Chocolate Brownie Trifle</h4>
+                  <p class="menu-desc">Layers of brownie, chocolate custard and whipped cream with chocolate on top.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="timeline-event">
+            <div class="timeline-dot"></div>
+            <div class="event-content">
+              <span class="event-time">9:00pm</span>
+              <p class="event-name">Movie Night <span class="event-emoji">&#x1F3AC;&#x1F37F;</span></p>
+              <p class="event-desc">Think PJs, blankets, snacks and cosy vibes</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Saturday -->
+      <div class="day-card">
+        <h3 class="day-header">Saturday 13 June</h3>
+        <p class="day-date">The Big Day</p>
+        <div class="timeline">
+          <div class="timeline-event">
+            <div class="timeline-dot"></div>
+            <div class="event-content">
+              <span class="event-time">Morning</span>
+              <p class="event-name">Slow Start <span class="event-emoji">&#x2615;</span></p>
+              <p class="event-desc">Sleep in, relax, and ease into the day</p>
+            </div>
+          </div>
+          <div class="timeline-event">
+            <div class="timeline-dot"></div>
+            <div class="event-content">
+              <span class="event-time">11:00am</span>
+              <p class="event-name">Homemade Brunch <span class="event-emoji">&#x1F95E;&#x1F942;</span></p>
+              <p class="event-desc">Hearty homemade brunch to fuel us for the scavenger hunt</p>
+            </div>
+          </div>
+          <div class="timeline-event">
+            <div class="timeline-dot"></div>
+            <div class="event-content">
+              <span class="event-time">Afternoon</span>
+              <p class="event-name">Themed Scavenger Hunt <span class="event-emoji">&#x1F50E;&#x2728;</span></p>
+              <p class="event-desc">Time for clues, challenges and some friendly competition!</p>
+            </div>
+          </div>
+          <div class="timeline-event">
+            <div class="timeline-dot"></div>
+            <div class="event-content">
+              <span class="event-time">7:00pm</span>
+              <p class="event-name">Dinner at the Potting Shed <span class="event-emoji">&#x1F33F;&#x2764;&#xFE0F;</span></p>
+              <p class="event-desc">Get dressed up and head out for dinner together</p>
+            </div>
+          </div>
+        </div>
+        <div class="hunt-cta-wrap">
+          <button class="btn btn-gold" onclick="switchTab('hunt')">
+            Start the Hunt! &#x1F414;
+          </button>
+        </div>
+      </div>
+
+      <!-- Sunday -->
+      <div class="day-card">
+        <h3 class="day-header">Sunday 14 June</h3>
+        <p class="day-date">Farewell</p>
+        <div class="timeline">
+          <div class="timeline-event">
+            <div class="timeline-dot"></div>
+            <div class="event-content">
+              <span class="event-time">Morning</span>
+              <p class="event-name">Pack Up &amp; Goodbyes <span class="event-emoji">&#x1F495;</span></p>
+              <p class="event-desc">Check out of the Airbnb and say goodbye after a lovely weekend together</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SCAVENGER HUNT ===== -->
+  <section id="hunt" class="section" style="display:none">
+    <div class="hunt-lock-overlay" id="huntLock">
+      <div class="hunt-lock-icon">&#x1F512;</div>
+      <h2 class="hunt-lock-title">Shhh... It's a Secret!</h2>
+      <p class="hunt-lock-subtitle">Enter the password to unlock the hunt</p>
+      <input type="text" class="hunt-lock-input" id="huntPasswordInput" placeholder="Enter password..." autocomplete="off">
+      <button class="hunt-lock-btn" onclick="checkHuntPassword()">Unlock</button>
+      <p class="hunt-lock-error" id="huntLockError"></p>
+      <p class="hunt-lock-hint">Hint: Club Penguin</p>
+    </div>
+    <div class="section-inner">
+      <div class="hunt-header">
+        <h2>Scavenger Hunt</h2>
+        <p>Solve the riddles, find the locations, and collect the letters!</p>
+      </div>
+
+      <div class="progress-section">
+        <div class="progress-label" id="progressLabel">Stop 0 of 8</div>
+        <div class="progress-bar-track">
+          <div class="progress-bar-fill" id="progressFill"></div>
+        </div>
+        <div class="letters-bar" id="lettersBar"></div>
+      </div>
+
+      <div class="map-card">
+        <button class="map-toggle-btn" id="mapToggleBtn" onclick="toggleMap()">
+          &#x1F5FA;&#xFE0F; Route Map <span class="arrow">&#x25BC;</span>
+        </button>
+        <div class="map-container" id="mapContainer">
+          <div id="huntMap"></div>
+          <div class="map-legend">
+            <span class="legend-item"><span class="legend-dot gold"></span> Current</span>
+            <span class="legend-item"><span class="legend-dot green"></span> Completed</span>
+            <span class="legend-item"><span class="legend-dot gray"></span> Locked</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="stopsContainer"></div>
+
+      <div class="leaf-divider">
+        <span class="leaf-svg">&#x1F33F;</span>
+      </div>
+
+      <div class="bonus-card">
+        <h3 class="bonus-title">Bonus Challenges!</h3>
+        <div id="bonusContainer"></div>
+      </div>
+
+      <div class="settings-wrap">
+        <button class="settings-btn" onclick="toggleSettings()">Settings</button>
+        <div class="settings-menu hidden" id="settingsMenu">
+          <button class="reset-btn" onclick="resetProgress()">Reset All Progress</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONFIRM REVEAL MODAL ===== -->
+  <div class="confirm-modal hidden" id="confirmReveal">
+    <div class="confirm-modal-card">
+      <div class="confirm-modal-icon">&#x1F414;</div>
+      <h3 class="confirm-modal-title">Are you sure?</h3>
+      <p class="confirm-modal-text">Once you reveal the location, you can't take it back! Make sure you've had a proper guess first.</p>
+      <div class="confirm-modal-buttons">
+        <button class="confirm-modal-btn confirm-modal-yes" id="confirmRevealYes">Yes, reveal it!</button>
+        <button class="confirm-modal-btn confirm-modal-no" id="confirmRevealNo">Wait, let me think...</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== CELEBRATION OVERLAY ===== -->
+  <div class="celebration hidden" id="celebration">
+    <img src="Sparkly chicken.png" alt="" class="celebration-chicken">
+    <h2>You Did It!</h2>
+    <p>What an incredible adventure through Harrogate! Time to raise a glass to our beautiful bride.</p>
+    <button class="btn btn-gold" onclick="closeCelebration()">Let's Celebrate! &#x1F942;</button>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
